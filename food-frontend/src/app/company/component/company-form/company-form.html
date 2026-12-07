@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="name">Enter name:</label>
+  <input formControlName="name" />
+  <br>
+  <label for="nip">Enter nip:</label>
+  <input formControlName="nip">
+  <br>
+  <label for="isPolish">Enter is Polish:</label>
+  <input type="checkbox" formControlName="isPolish">
+  <br>
+  @if (errorMsg()) {
+    <p class="error">{{ errorMsg() }}</p>
+  }
+  <button type="submit">Zapisz</button>
+</form>

@@ -2,9 +2,13 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import {FoodCompanyService} from '../../service/foodcompanyservice';
 import {FoodCompanies} from '../../model/foodcompanies';
 import {FoodCompany} from '../../model/foodcompany';
+import {RouterLink} from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [
+    RouterLink
+
+  ],
   selector: 'app-company-list',
   styleUrl: './company-list.css',
   templateUrl: './company-list.html',

@@ -5,6 +5,7 @@
         <th>ID</th>
         <th>Name</th>
         <th>Delete</th>
+        <th>Edit</th>
       </tr>
       </thead>
       <tbody>
@@ -15,8 +16,12 @@
             <td>
               <button (click)="onDelete(company)">Delete</button>
             </td>
+            <td>
+              <a [routerLink]="['/companies', company.id, 'edit']">Edit</a>
+            </td>
           </tr>
         }
       </tbody>
     </table>
+    <a [routerLink]="['/companies/new']">Add new company</a>
 </article>
