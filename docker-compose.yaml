@@ -1,0 +1,16 @@
+services:
+  company-service:
+    build: ./company-service
+    environment:
+      FOOD_SERVICE_URL: http://food-service:8080
+
+  food-service:
+    build: ./food-service
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    environment:
+      COMPANY_SERVICE_URL: http://company-service:8080
+      FOOD_SERVICE_URL: http://food-service:8080
