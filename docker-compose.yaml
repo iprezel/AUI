@@ -3,14 +3,40 @@ services:
     build: ./company-service
     environment:
       FOOD_SERVICE_URL: http://food-service:8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://company-db:5432/company-db
+      SPRING_DATASOURCE_USER: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+
+  company-db:
+    image: postgres
+    environment:
+      POSTGRES_DB: company-db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
 
   food-service:
     build: ./food-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
+      SPRING_DATASOURCE_USER: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+
+  food-db:
+    image: postgres
+    environment:
+      POSTGRES_DB: food-db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
 
   gateway:
     build: ./gateway
-    ports:
-      - "8080:8080"
     environment:
       COMPANY_SERVICE_URL: http://company-service:8080
       FOOD_SERVICE_URL: http://food-service:8080
+
+  food-frontend:
+    build: ./food-frontend
+    ports:
+      - "88:80"
+    environment:
+      API_URL: http://gateway:8080/api
