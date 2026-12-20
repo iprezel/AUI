@@ -18,6 +18,9 @@ public class DataInitializer implements InitializingBean {
 
     @Override
     public void afterPropertiesSet() throws Exception {
+        if (!foodService.findAll().isEmpty()) {
+            return;
+        }
         //Legsad and food products
         foodCompanyService.saveFoodCompany(FoodCompany.builder()
                 .id(UUID.nameUUIDFromBytes("Legsad".getBytes()))

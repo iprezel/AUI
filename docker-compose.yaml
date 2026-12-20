@@ -4,7 +4,7 @@ services:
     environment:
       FOOD_SERVICE_URL: http://food-service:8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://company-db:5432/company-db
-      SPRING_DATASOURCE_USER: admin
+      SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
 
   company-db:
@@ -18,7 +18,7 @@ services:
     build: ./food-service
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
-      SPRING_DATASOURCE_USER: admin
+      SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
 
   food-db:
