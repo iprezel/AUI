@@ -6,6 +6,7 @@
         <th>Name</th>
         <th>Delete</th>
         <th>Edit</th>
+        <th>Detail</th>
       </tr>
       </thead>
       <tbody>
@@ -18,6 +19,9 @@
             </td>
             <td>
               <a [routerLink]="['/companies', company.id, 'edit']">Edit</a>
+            </td>
+            <td>
+              <a [routerLink]="['/companies', company.id]">Detail</a>
             </td>
           </tr>
         }

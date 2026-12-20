@@ -1,0 +1,21 @@
+<article class="text--justified">
+  <a [routerLink]="['/companies',companyId]">Back to Food Company Details</a>
+
+  @if (food(); as f) {
+    <section class="company-info">
+      <h3>{{ f.name }}</h3>
+      <dl>
+        <dt>id</dt>
+        <dd>{{ f.id }}</dd>
+        <dt>Price</dt>
+        <dd>{{ f.price }}</dd>
+        <dt>Quantity</dt>
+        <dd>{{ f.quantity }}</dd>
+        <dt>Company</dt>
+        <dd>{{ f.name }}</dd>
+      </dl>
+    </section>
+  } @else {
+    <p>Loading food data...</p>
+  }
+</article>

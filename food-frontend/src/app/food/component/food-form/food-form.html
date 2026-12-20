@@ -1,0 +1,16 @@
+<a [routerLink]="['/companies',companyId]">Back to Food Company Details</a>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="name">Enter name:</label>
+  <input formControlName="name" />
+  <br>
+  <label for="price">Enter price:</label>
+  <input formControlName="price" type="number" min="0">
+  <br>
+  <label for="quantity">Enter quantity:</label>
+  <input formControlName="quantity" type="number" min="0">
+  <br>
+  @if (errorMsg()) {
+    <p class="error">{{ errorMsg() }}</p>
+  }
+  <button type="submit">Zapisz</button>
+</form>

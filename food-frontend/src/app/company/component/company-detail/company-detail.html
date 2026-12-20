@@ -1,0 +1,52 @@
+<article class="text--justified">
+  <a [routerLink]="['/companies']">Back to Food Company List</a>
+
+  @if (company(); as c) {
+    <section class="company-info">
+      <h3>{{ c.name }}</h3>
+      <dl>
+        <dt>id</dt>
+        <dd>{{ c.id }}</dd>
+        <dt>NIP</dt>
+        <dd>{{ c.nip }}</dd>
+        <dt>Polish Company</dt>
+        <dd>{{ c.isPolish ? 'Yes' : 'No' }}</dd>
+      </dl>
+    </section>
+  } @else {
+    <p>Loading company data...</p>
+  }
+
+  <h3>Foods</h3>
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Delete</th>
+      <th>Edit</th>
+      <th>Details</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (food of foods(); track food.id) {
+        <tr>
+          <td>{{ food.id }}</td>
+          <td>{{ food.name }}</td>
+          <td>
+            <button (click)="onDelete(food)">Delete</button>
+          </td>
+          <td>
+            <a [routerLink]="['/companies', companyId, 'foods', food.id, 'edit']">Edit</a>
+          </td>
+          <td>
+            <a [routerLink]="['/companies', companyId, 'foods', food.id]">Detail</a>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">Ta firma nie ma jeszcze jedzenia</td></tr>
+      }
+    </tbody>
+  </table>
+  <a [routerLink]="['/companies', companyId, 'foods', 'new']">Add new food</a>
+</article>
