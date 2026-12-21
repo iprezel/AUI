@@ -6,6 +6,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://company-db:5432/company-db
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
 
   company-db:
     image: postgres
@@ -16,13 +17,25 @@ services:
     volumes:
       - company-data:/var/lib/postgresql
 
-  food-service:
+  food-service1:
     build: ./food-service
     restart: on-failure
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      EUREKA_INSTANCE_INSTANCEID: 1
+
+  food-service2:
+    build: ./food-service
+    restart: on-failure
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      EUREKA_INSTANCE_INSTANCEID: 2
 
   food-db:
     image: postgres
@@ -45,6 +58,11 @@ services:
       - "88:80"
     environment:
       API_URL: http://gateway:8080/api
+
+  discover-service:
+    build: ./discover-service
+    ports:
+      - "8761:8761"
 
 volumes:
   company-data:
