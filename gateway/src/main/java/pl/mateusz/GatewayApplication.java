@@ -15,17 +15,15 @@ public class GatewayApplication {
 	}
 
 	@Bean
-	public RouteLocator routeLocator(RouteLocatorBuilder builder,
-                                     @Value("${company.service.url}") String companyUrl,
-                                     @Value("${food.service.url}") String foodUrl) {
+	public RouteLocator routeLocator(RouteLocatorBuilder builder) {
 		return builder.routes()
 				.route("companies", r -> r
 						.path("/api/companies", "/api/companies/{id}")
-						.uri(companyUrl))
+						.uri("lb://company-service"))
 				.route("foods", r -> r
 						.path("/api/foods", "/api/foods/**",
 								"/api/companies/{id}/foods", "/api/companies/{id}/foods/**")
-						.uri(foodUrl))
+						.uri("lb://food-service"))
 				.build();
 	}
 }

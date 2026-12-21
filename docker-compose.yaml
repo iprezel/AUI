@@ -2,7 +2,6 @@ services:
   company-service:
     build: ./company-service
     environment:
-      FOOD_SERVICE_URL: http://food-service:8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://company-db:5432/company-db
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
@@ -49,8 +48,7 @@ services:
   gateway:
     build: ./gateway
     environment:
-      COMPANY_SERVICE_URL: http://company-service:8080
-      FOOD_SERVICE_URL: http://food-service:8080
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
 
   food-frontend:
     build: ./food-frontend
