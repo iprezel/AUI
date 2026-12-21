@@ -1,11 +1,10 @@
 services:
   company-service:
     build: ./company-service
+    restart: on-failure
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://company-db:5432/company-db
-      SPRING_DATASOURCE_USERNAME: admin
-      SPRING_DATASOURCE_PASSWORD: admin
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      CONFIG_SERVER_URL: http://config-service:8888
+      EUREKA_INSTANCE_INSTANCEID: 1
 
   company-db:
     image: postgres
@@ -20,20 +19,14 @@ services:
     build: ./food-service
     restart: on-failure
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
-      SPRING_DATASOURCE_USERNAME: admin
-      SPRING_DATASOURCE_PASSWORD: admin
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      CONFIG_SERVER_URL: http://config-service:8888
       EUREKA_INSTANCE_INSTANCEID: 1
 
   food-service2:
     build: ./food-service
     restart: on-failure
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://food-db:5432/food-db
-      SPRING_DATASOURCE_USERNAME: admin
-      SPRING_DATASOURCE_PASSWORD: admin
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      CONFIG_SERVER_URL: http://config-service:8888
       EUREKA_INSTANCE_INSTANCEID: 2
 
   food-db:
@@ -47,20 +40,28 @@ services:
 
   gateway:
     build: ./gateway
+    restart: on-failure
     environment:
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discover-service:8761/eureka
+      CONFIG_SERVER_URL: http://config-service:8888
 
   food-frontend:
     build: ./food-frontend
+    restart: on-failure
     ports:
       - "88:80"
     environment:
-      API_URL: http://gateway:8080/api
+      API_URL: http://gateway:8080
 
   discover-service:
     build: ./discover-service
+    restart: on-failure
     ports:
       - "8761:8761"
+
+  config-service:
+    build: ./config-service
+    ports:
+      - "8888:8888"
 
 volumes:
   company-data:

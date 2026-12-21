@@ -1,8 +1,11 @@
 server {
     listen 80;
 
+    resolver 127.0.0.11 valid=10s;
+
     location /api {
-        proxy_pass ${API_URL};
+        set $api_url ${API_URL};
+        proxy_pass $api_url;
     }
 
     location / {
