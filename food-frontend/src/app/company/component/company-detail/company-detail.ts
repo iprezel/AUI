@@ -19,7 +19,7 @@ class CompanyDetail implements OnInit {
   private route = inject(ActivatedRoute);
   companyId = this.route.snapshot.paramMap.get('companyId')!;
   company = signal<FoodCompanyDetails | undefined>(undefined);
-  foods = signal<Food[]>([]);
+  foods = signal<Food[] | undefined>(undefined);
   ngOnInit(): void {
     this.companyservice.getCompany(this.companyId)
       .subscribe(response => this.company.set(response));

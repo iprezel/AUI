@@ -1,35 +1,39 @@
 <article class="text--justified">
-      <table>
-        <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Delete</th>
-          <th>Edit</th>
-          <th>Detail</th>
-        </tr>
-        </thead>
-        <tbody>
-          @for (company of companies(); track company.id) {
-            <tr>
-              <td>{{ company.id }}</td>
-              <td>{{ company.name }}</td>
-              <td>
-                <button (click)="onDelete(company)">Delete</button>
-              </td>
-              <td>
-                <a [routerLink]="['/companies', company.id, 'edit']">Edit</a>
-              </td>
-              <td>
-                <a [routerLink]="['/companies', company.id]">Detail</a>
-              </td>
-            </tr>
-          }
-          @empty {
-            <tr><td colspan="5">No company to show.</td></tr>
-          }
-        </tbody>
+  @if(companies(); as list){
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Delete</th>
+        <th>Edit</th>
+        <th>Detail</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (company of list; track company.id) {
+          <tr>
+            <td>{{ company.id }}</td>
+            <td>{{ company.name }}</td>
+            <td>
+              <button (click)="onDelete(company)">Delete</button>
+            </td>
+            <td>
+              <a [routerLink]="['/companies', company.id, 'edit']">Edit</a>
+            </td>
+            <td>
+              <a [routerLink]="['/companies', company.id]">Detail</a>
+            </td>
+          </tr>
+        }
+        @empty {
+          <tr><td colspan="5">No company to show.</td></tr>
+        }
+      </tbody>
 
-      </table>
+    </table>
+  } @else {
+    <p>Loading data...</p>
+  }
     <a [routerLink]="['/companies/new']">Add new company</a>
 </article>

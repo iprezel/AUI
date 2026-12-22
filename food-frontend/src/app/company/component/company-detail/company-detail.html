@@ -18,6 +18,7 @@
   }
 
   <h3>Foods</h3>
+  @if (foods(); as list) {
   <table>
     <thead>
     <tr>
@@ -29,7 +30,7 @@
     </tr>
     </thead>
     <tbody>
-      @for (food of foods(); track food.id) {
+      @for (food of list; track food.id) {
         <tr>
           <td>{{ food.id }}</td>
           <td>{{ food.name }}</td>
@@ -48,5 +49,9 @@
       }
     </tbody>
   </table>
+  }
+  @else{
+    <p>Loading data...</p>
+  }
   <a [routerLink]="['/companies', companyId, 'foods', 'new']">Add new food</a>
 </article>

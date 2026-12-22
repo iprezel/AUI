@@ -15,7 +15,7 @@ import {RouterLink} from '@angular/router';
 })
 export class CompanyList implements OnInit {
   private service: FoodCompanyService = inject(FoodCompanyService);
-  companies = signal<FoodCompany[]>([]);
+  companies = signal<FoodCompany[] | undefined>(undefined);
 
   ngOnInit(): void {
     this.service.getCompanies()
