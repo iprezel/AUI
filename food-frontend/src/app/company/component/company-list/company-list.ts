@@ -2,7 +2,7 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import {FoodCompanyService} from '../../service/foodcompanyservice';
 import {FoodCompanies} from '../../model/foodcompanies';
 import {FoodCompany} from '../../model/foodcompany';
-import {RouterLink} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 
 @Component({
   imports: [
@@ -16,6 +16,8 @@ import {RouterLink} from '@angular/router';
 export class CompanyList implements OnInit {
   private service: FoodCompanyService = inject(FoodCompanyService);
   companies = signal<FoodCompany[] | undefined>(undefined);
+  private route = inject(ActivatedRoute);
+  addedId = this.route.snapshot.queryParamMap.get('added');
 
   ngOnInit(): void {
     this.service.getCompanies()

@@ -4,6 +4,7 @@ import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FoodCompanyService} from '../../../company/service/foodcompanyservice';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Foodservice} from '../../service/foodservice';
+import confetti from 'canvas-confetti';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -34,9 +35,11 @@ export class FoodForm implements OnInit{
   });
 
   onSubmit(){
+    const isNew = this.foodId == null;
     let id: string = this.foodId ?? crypto.randomUUID();
     this.service.putFood(this.companyId, id, this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate([`/companies/${this.companyId}`]),
+      next: () => {confetti(), this.router.navigate([`/companies/${this.companyId}`],
+        isNew ? { queryParams: { added: id } } : {})},
       error: (err: HttpErrorResponse) => {
         if (err.status === 404) {
           this.errorMsg.set('Firma o nie istnieje');

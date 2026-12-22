@@ -4,6 +4,8 @@ import {Foodservice} from '../../../food/service/foodservice';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {Food} from '../../../food/model/food';
 import {FoodCompanyDetails} from '../../model/food-company-details';
+import {HttpClient} from '@angular/common/http';
+import {observable} from 'rxjs';
 
 @Component({
   imports: [
@@ -20,6 +22,8 @@ class CompanyDetail implements OnInit {
   companyId = this.route.snapshot.paramMap.get('companyId')!;
   company = signal<FoodCompanyDetails | undefined>(undefined);
   foods = signal<Food[] | undefined>(undefined);
+  addedId = this.route.snapshot.queryParamMap.get('added');
+  instanceId = signal<string | null>(null);
   ngOnInit(): void {
     this.companyservice.getCompany(this.companyId)
       .subscribe(response => this.company.set(response));
@@ -28,7 +32,10 @@ class CompanyDetail implements OnInit {
 
   loadFoods(): void {
     this.foodservice.getFoods(this.companyId)
-      .subscribe(response => this.foods.set(response.foods));
+      .subscribe(response => {
+        this.foods.set(response.body!.foods);
+        this.instanceId.set(response.headers.get('X-Instance'));
+      });
   }
 
   onDelete(food: Food): void {

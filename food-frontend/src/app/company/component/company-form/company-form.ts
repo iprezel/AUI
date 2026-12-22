@@ -5,7 +5,7 @@ import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {FoodCompany} from '../../model/foodcompany';
-
+import confetti from 'canvas-confetti';
 @Component({
   imports: [
     ReactiveFormsModule,
@@ -37,9 +37,11 @@ export class CompanyForm implements OnInit{
   });
 
   onSubmit(){
+    const isNew = this.companyId == null;
     let id: string = this.companyId ?? crypto.randomUUID();
     this.service.putCompany(id, this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/companies']),
+      next: () => {confetti(), this.router.navigate(['/companies'],
+      isNew ? { queryParams: { added: id } } : {})},
       error: (err: HttpErrorResponse) => {
         if (err.status === 409) {
           this.errorMsg.set('Firma o takim NIP już istnieje.');

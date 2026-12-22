@@ -23,6 +23,7 @@ public class InstanceLoggingFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain chain) throws ServletException, IOException {
         log.info("[instancja {}] {} {}", instanceId, request.getMethod(), request.getRequestURI());
+        response.setHeader("X-Instance", instanceId);
         chain.doFilter(request, response);
     }
 }

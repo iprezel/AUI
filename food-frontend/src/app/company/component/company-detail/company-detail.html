@@ -31,7 +31,7 @@
     </thead>
     <tbody>
       @for (food of list; track food.id) {
-        <tr>
+        <tr [class.slide-in]="food.id === addedId" animate.leave="fade-out">
           <td>{{ food.id }}</td>
           <td>{{ food.name }}</td>
           <td>
@@ -54,4 +54,6 @@
     <p>Loading data...</p>
   }
   <a [routerLink]="['/companies', companyId, 'foods', 'new']">Add new food</a>
+
+  <p>Obsłużone przez instancje foodservice: {{instanceId()}}</p>
 </article>

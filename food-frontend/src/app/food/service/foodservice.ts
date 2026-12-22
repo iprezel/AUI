@@ -1,5 +1,5 @@
 import {inject, Service} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpRequest, HttpResponse} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {Foods} from '../model/foods';
 import {Food} from '../model/food';
@@ -10,8 +10,8 @@ import {FoodDetails} from '../model/food-details';
 export class Foodservice {
   private http: HttpClient = inject(HttpClient);
 
-  getFoods(id: string): Observable<Foods> {
-    return this.http.get<Foods>(`/api/companies/${id}/foods`);
+  getFoods(id: string): Observable<HttpResponse<Foods>> {
+    return this.http.get<Foods>(`/api/companies/${id}/foods`, { observe: 'response' });
   }
 
   deleteFood(food: Food): Observable<any> {
