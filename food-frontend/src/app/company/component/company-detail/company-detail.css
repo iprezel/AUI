@@ -1,10 +1,4 @@
-.fade-out { animation: fade 400ms forwards; }
-
 @keyframes fade { to { opacity: 0; transform: translateX(50px); } }
-
-.slide-in {
-  animation: slide-in 400ms ease-out;
-}
 
 @keyframes slide-in {
   from {
@@ -16,3 +10,9 @@
     transform: translateX(0);
   }
 }
+
+.slide-in {
+  animation: slide-in 400ms ease-out;
+}
+
+.fade-out { animation: fade 400ms forwards; }
